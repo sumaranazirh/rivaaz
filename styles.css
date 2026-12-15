@@ -132,6 +132,8 @@ tbody tr:last-child>*{border-bottom:0}
 main .card,main .item{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .2s ease-out,box-shadow .25s,border-color .25s}
 main .card::before{right:auto;top:0;left:0;width:100%;height:100%;border-radius:0;background:radial-gradient(circle at var(--mx,100%) var(--my,0%),rgba(232,199,112,.4),transparent 55%);opacity:.55;transition:opacity .25s}
 main .item{cursor:pointer}
+.item-action{display:flex;flex-direction:column;align-items:flex-end;justify-content:center;gap:8px}
+.price{font:600 1.15rem/1 Jost,sans-serif;color:var(--gold);white-space:nowrap}
 main .item::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(circle at var(--mx,50%) var(--my,0%),rgba(232,199,112,.28),transparent 60%);opacity:0;transition:opacity .25s}
 main .item.sel{box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 0 0 2px #E2B85C,0 22px 38px -22px rgba(190,140,30,.7)}
 @media (hover:hover){main .card:hover,main .item:hover{transform:perspective(900px) translateY(-4px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}main .card:hover::before{opacity:1}main .item:hover::after{opacity:1}}
@@ -169,8 +171,9 @@ h2{font-family:Cinzel,"Cormorant Garamond",Georgia,serif;font-weight:500;letter-
 main .card,main .item{transform:none}
 @media (max-width:640px){
 #menu{padding-top:56px}
-main .item{grid-template-columns:1fr 46px;gap:2px 14px;padding:18px 16px 18px 28px;margin-top:12px;align-items:start}
+main .item{grid-template-columns:minmax(0,1fr) 46px;gap:2px 14px;padding:18px 16px 18px 28px;margin-top:12px;align-items:start}
 .item>div{min-width:0}
+.item-action{align-items:center}.price{font-size:1rem}
 .item h4{font-size:1.55rem}
 .item p{font-size:.95rem;margin:2px 0 10px}
 .add{justify-self:end;align-self:start;width:46px;height:46px;padding:0;font-size:0;line-height:0;border-radius:50%;display:flex;align-items:center;justify-content:center}
@@ -180,9 +183,14 @@ main .item::before{left:12px;top:20px;bottom:20px}
 .cat{margin-top:30px}
 .filter{padding:16px}
 }
-.im0{background-image:url("assets/street-food.jpg")}
-.im1{background-image:url("assets/namkeen.jpg")}
-.im2{background-image:url("assets/bakes-sweets.jpg")}
+.im0{background-image:url("assets/starters.jpg")}
+.im1{background-image:url("assets/paneer.jpg")}
+.im2{background-image:url("assets/rice.jpg")}
+.im3{background-image:url("assets/curry.jpg")}
+.im4{background-image:url("assets/sweets.webp")}
+.im5{background-image:url("assets/italian.webp")}
+.im6{background-image:url("assets/party_orders.jpg")}
+.im7{background-image:url("assets/namkeen.webp")}
 .cb{height:150px;border-radius:16px;background-size:cover;background-position:center;margin:18px 0 16px;border:1px solid #C98B3C66}
 .ph{height:190px;background-size:cover;background-position:center;transition:transform .6s ease}
 main .card.pc{padding:0;overflow:hidden}

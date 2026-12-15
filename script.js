@@ -1,27 +1,75 @@
 var AL={g:"Gluten",p:"Peanuts",t:"Tree nuts",s:"Sesame"};
 var CATS=[
-["Street food","Made fresh to order."],
-["Namkeen","Crunchy savoury snacks, kept dry and airtight so they stay crisp."],
-["Bakes & sweets","Soft, fresh-baked treats and traditional sweets."]];
+["Starters & snacks","Chat & street food favourites."],
+["Paneer specials","Rich, vegetarian paneer dishes."],
+["Breads & rice","Fresh breads and rice dishes."],
+["Curries","Classic Indian curries and dals."],
+["Sweets","Traditional Indian sweets and desserts."],
+["Itali","Vegetarian pasta and pizza favourites."],
+["Party orders","Sharing platters for your table."],
+["Namkeen","Crunchy savoury snacks, kept dry and airtight so they stay crisp."]];
 var M=[
-{n:"Ragda Pattice",d:"Crisp potato patties topped with warm, spiced white peas and chutneys.",c:0,a:[],f:1},
-{n:"Panipuri",d:"Crunchy hollow puris filled with spiced potato and chickpeas, and tangy mint water.",c:0,a:["g"],f:1},
-{n:"Paav Bhaji",d:"A rich, spiced bhaji with soft pav.",c:0,a:["g"],f:1},
-{n:"Paratha",d:"Layered wholewheat flatbread, served fresh to order.",c:0,a:["g"],f:1},
-{n:"Indian Farsaan",d:"A mixed selection of traditional savoury snacks.",c:1,a:[]},
-{n:"Tikha Sev / Bhavnagari Sev",d:"Thick, spicy gram-flour strands with a satisfying crunch.",c:1,a:[],v:["Ask about the spice mix"]},
-{n:"Tikha Gathiya / Papdi Gathiya",d:"Soft-crisp gram-flour strips, peppery and lightly spiced.",c:1,a:[]},
-{n:"Aloo Bhujia / Plain Bhujia",d:"Fine, crunchy strands of potato and gram flour.",c:1,a:[]},
-{n:"Chana Jor Garam",d:"Flattened roasted chickpeas, seasoned with a hot, tangy spice blend.",c:1,a:[]},
-{n:"Poha Chivda / Cornflakes Chivda",d:"A light, crunchy mix of flattened rice or cornflakes, tossed with nuts and spices.",c:1,a:["p","t","s"],v:["Nuts and sesame vary by batch"]},
-{n:"Chakli / Murukku",d:"Crisp spiral snacks made from rice and gram flour.",c:1,a:["s"],v:["Sesame varies by batch"]},
-{n:"Mathri / Namak Para",d:"Flaky, fried wheat-flour crisps with a savoury bite.",c:1,a:["g"]},
-{n:"Khakhra",d:"Thin, roasted wheat crackers, light and crisp.",c:1,a:["g"]},
-{n:"Eggless Cake",d:"A soft, moist cake made without eggs.",c:2,a:["g"]},
-{n:"Muffin Cake",d:"Individual-sized muffin cakes, soft and light.",c:2,a:["g"]},
-{n:"Cookie",d:"Crisp, golden cookies.",c:2,a:["g"]},
-{n:"Donut",d:"Soft, freshly made ring donuts.",c:2,a:["g"]},
-{n:"Indian Sweet",d:"A traditional Indian sweet, made by hand.",c:2,a:["g"]}
+{n:"Veg Samosa (2pcs)",d:"Two crisp samosas filled with spiced potato and peas.",c:0,p:3.99,a:["g"]},
+{n:"Veg Spring Roll (2pcs)",d:"Two crunchy vegetable spring rolls.",c:0,p:3.99,a:["g","s"]},
+{n:"Veg Seekh Kebab (2pcs)",d:"Two vegetable seekh kebabs.",c:0,p:4.99,a:["g"]},
+{n:"Hara Bhara Kebab (4pcs)",d:"Four spinach and vegetable patties.",c:0,p:5.99,a:["g"]},
+{n:"Veg Bhajiya Platter",d:"A sharing platter of crisp vegetable bhajiyas.",c:0,p:7.50,a:["g"]},
+{n:"Samosa Chaat",d:"Samosa topped with chutneys and savoury chaat spices.",c:0,p:5.99,a:["g"]},
+{n:"Panipuri",d:"Crispy puris filled with potato and chickpeas, served with tangy water.",c:0,p:5.99,a:["g"]},
+{n:"Papdi Chaat",d:"Crisp papdi with potatoes and traditional chaat toppings.",c:0,p:5.99,a:["g"]},
+{n:"Dahi Puri",d:"Puri filled and topped with spiced yogurt and chutneys.",c:0,p:5.99,a:["g"]},
+{n:"Palak Patta Chaat",d:"Crisp spinach leaves with chaat toppings.",c:0,p:5.99,a:["g"]},
+{n:"Chilli Bhalla (2pcs)",d:"Two chilli bhallas.",c:0,p:5.99,a:["g"]},
+{n:"Aloo Tikki (2pcs)",d:"Two crisp potato patties.",c:0,p:5.99,a:["g"]},
+{n:"Ragda Pattice (2pcs)",d:"Two potato patties topped with warm spiced white peas and chutneys.",c:0,p:6.99,a:["g"]},
+{n:"Pav Bhaji",d:"Rich spiced vegetable bhaji with soft pav.",c:0,p:7.99,a:["g"]},
+{n:"Chhole Bhature",d:"Spiced chickpeas served with fluffy bhature.",c:0,p:9.99,a:["g"]},
+{n:"Paneer Butter Masala",d:"Paneer cooked in a rich tomato and butter sauce.",c:1,p:11.99,a:["g","t"]},
+{n:"Palak / Paneer Palak",d:"Paneer cooked with fresh spinach.",c:1,p:11.99,a:["g","t"]},
+{n:"Hyderabadi Paneer",d:"Paneer in a fragrant Hyderabadi-style sauce.",c:1,p:11.99,a:["g","t"]},
+{n:"Paneer Lababdar",d:"Paneer in a creamy, spiced tomato gravy.",c:1,p:12.50,a:["g","t"]},
+{n:"Paneer Tikka",d:"Marinated paneer tikka pieces.",c:1,p:12.99,a:["g","t"]},
+{n:"Matar Paneer",d:"Paneer and peas cooked in a spiced tomato gravy.",c:1,p:12.99,a:["g","t"]},
+{n:"Plain Roti / Puri",d:"Fresh plain roti or puri.",c:2,p:0.99,a:["g"]},
+{n:"Butter Naan / Garlic Naan / Kulcha / Paneer Kulcha",d:"Choose from butter naan, garlic naan, kulcha or paneer kulcha.",c:2,p:1.50,a:["g","t"]},
+{n:"Aloo / Methi / Gobi / Paneer / Veg Paratha",d:"Choose from aloo, methi, gobi, paneer or vegetable paratha.",c:2,p:3.99,a:["g","t"]},
+{n:"Plain Rice",d:"Steamed plain rice.",c:2,p:3.50,a:[]},
+{n:"Veg Fried Rice",d:"Fried rice with vegetables.",c:2,p:8.99,a:["g","s"]},
+{n:"Vegetable / Paneer Biryani",d:"Fragrant vegetable or paneer biryani.",c:2,p:11.50,a:["g","t"]},
+{n:"Dal Tadka / Dal Fry",d:"Yellow dal tempered with spices.",c:3,p:8.50,a:[]},
+{n:"Dal Makhni",d:"Slow-cooked black lentils.",c:3,p:8.99,a:["g"]},
+{n:"Aloo Gobi",d:"Potato and cauliflower cooked with Indian spices.",c:3,p:8.99,a:[]},
+{n:"Chana Masala",d:"Chickpeas cooked in a spiced tomato gravy.",c:3,p:9.50,a:[]},
+{n:"Rajma Masala",d:"Kidney beans cooked in a rich spiced gravy.",c:3,p:9.50,a:[]},
+{n:"Baingan Bharta",d:"Smoked mashed aubergine cooked with spices.",c:3,p:9.99,a:[]},
+{n:"Vegetable Korma",d:"Mixed vegetables in a creamy korma sauce.",c:3,p:11.50,a:["g","t","p"]},
+{n:"Palak Mushroom",d:"Mushrooms cooked with spinach.",c:3,p:11.50,a:["g","t"]},
+{n:"Veg Kadai",d:"Mixed vegetables cooked in a kadai-style sauce.",c:3,p:11.99,a:["g","t"]},
+{n:"Bhindi Masala",d:"Okra cooked with onions and spices.",c:3,p:11.99,a:[]},
+{n:"Achari Bhindi",d:"Okra cooked in a tangy pickle-spiced style.",c:3,p:11.99,a:[]},
+{n:"Veg Kolhapuri",d:"Mixed vegetables in a rich Kolhapuri-style curry.",c:3,p:12.99,a:["g","t","p"]},
+{n:"Malai Kofta",d:"Vegetable koftas in a creamy sauce.",c:3,p:12.99,a:["g","t","p"]},
+{n:"Sham Savera",d:"Spinach-coated koftas in a rich gravy.",c:3,p:12.99,a:["g","t","p"]},
+{n:"Penne Arrabbiata",d:"Pasta in a spicy tomato sauce.",c:5,p:10.50,a:["g"]},
+{n:"Pizza",d:"Vegetarian pizza. Ask us for available toppings.",c:5,p:10.50,a:["g","t"]},
+{n:"Jalebi",d:"Fresh, crisp spiral sweets in sugar syrup.",c:4,p:4.99,a:["g"]},
+{n:"Coconut Barfi / Fruit Custard",d:"Choose coconut barfi or fruit custard.",c:4,p:4.99,a:["g","t"]},
+{n:"Kheer / Kaju Katli / Mohanthal / Rasmalai",d:"Choose from kheer, kaju katli, mohanthal or rasmalai.",c:4,p:5.99,a:["g","t","p"]},
+{n:"Gulab Jamun",d:"Soft gulab jamun in syrup.",c:4,p:5.99,a:["g","t"]},
+{n:"Gulab Jamun Mango Lassi",d:"Mango lassi topped with gulab jamun.",c:4,p:5.99,a:["g","t"]},
+{n:"Bronze Party Order",d:"Starter, main course, naan, roti or puri.",c:6,p:10.99,a:["g"]},
+{n:"Silver Party Order",d:"Starter, main course, naan, roti, one dal and rice.",c:6,p:12.99,a:["g"]},
+{n:"Gold Party Order",d:"Starter, main course, naan, roti, puri, dal and rice.",c:6,p:14.99,a:["g"]},
+{n:"Platinum Party Order",d:"Two starters, two mains, naan and roti or puri.",c:6,p:17.99,a:["g"]},
+{n:"Diamond Party Order",d:"Two starters, two mains, naan, roti or puri, one dal and two sweets.",c:6,p:21.99,a:["g"]},
+{n:"Indian Farsaan",d:"A mixed selection of traditional savoury snacks.",c:7,p:null,a:[]},
+{n:"Tikha Sev / Bhavnagari Sev",d:"Thick, spicy gram-flour strands with a satisfying crunch.",c:7,p:14.99,a:[],v:["Ask about the spice mix"]},
+{n:"Tikha Gathiya / Papdi Gathiya",d:"Soft-crisp gram-flour strips, peppery and lightly spiced.",c:7,p:14.99,a:[]},
+{n:"Aloo Bhujia / Plain Bhujia",d:"Fine, crunchy strands of potato and gram flour.",c:7,p:14.99,a:[]},
+{n:"Chana Jor Garam",d:"Flattened roasted chickpeas, seasoned with a hot, tangy spice blend.",c:7,p:17.99,a:[]},
+{n:"Poha Chivda / Cornflakes Chivda",d:"A light, crunchy mix of flattened rice or cornflakes, tossed with nuts and spices.",c:7,p:17.99,a:["p","t","s"],v:["Nuts and sesame vary by batch"]},
+{n:"Chakli / Murukku",d:"Crisp spiral snacks made from rice and gram flour.",c:7,p:17.99,a:["s"],v:["Sesame varies by batch"]},
+{n:"Mathri / Namak Para",d:"Flaky, fried wheat-flour crisps with a savoury bite.",c:7,p:17.99,a:["g"]}
 ];
 var hide={},pick={},cur="home";
 function cnt(){return M.filter(function(m,i){return pick[i]}).length}
@@ -42,7 +90,7 @@ function render(){
       if(!m.a.length)t+='<span class="tag ok">No declared allergens</span>';
       m.a.forEach(function(a){t+='<span class="tag">Contains '+AL[a].toLowerCase()+'</span>'});
       (m.v||[]).forEach(function(v){t+='<span class="tag fresh">'+v+'</span>'});
-      b+='<div class="item'+(pick[o.i]?' sel':'')+'"><div><h4><span class="veg" role="img" aria-label="Vegetarian"></span>'+esc(m.n)+'</h4><p>'+esc(m.d)+'</p><div class="tags">'+t+'</div></div><button class="add" type="button" data-i="'+o.i+'" aria-label="'+(pick[o.i]?'Remove ':'Add ')+m.n+' to order" aria-pressed="'+(!!pick[o.i])+'">'+(pick[o.i]?"Added":"Add to order")+'</button></div>'});
+      b+='<div class="item'+(pick[o.i]?' sel':'')+'"><div><h4><span class="veg" role="img" aria-label="Vegetarian"></span>'+esc(m.n)+'</h4><p>'+esc(m.d)+'</p><div class="tags">'+t+'</div></div><div class="item-action"><span class="price">'+(m.p===null?'Price on request':'€'+m.p.toFixed(2))+'</span><button class="add" type="button" data-i="'+o.i+'" aria-label="'+(pick[o.i]?'Remove ':'Add ')+m.n+' to order" aria-pressed="'+(!!pick[o.i])+'">'+(pick[o.i]?"Added":"Add to order")+'</button></div></div>'});
     var op=openC===ci;
     h+='<div class="cat'+(op?' open':'')+'" data-c="'+ci+'"><button class="chead im'+ci+'" type="button" aria-expanded="'+op+'" aria-label="Toggle '+c[0]+' menu section"><span class="cov"><span class="cn">'+c[0]+'</span><span class="cs">'+c[1]+'</span><span class="cm"><span class="cc">'+items.length+(items.length===1?" dish":" dishes")+(sel?" · "+sel+" added":"")+'</span><span class="chev" aria-hidden="true"></span></span></span></button><div class="cbody"><div class="cin">'+b+'</div></div></div>';
   });
@@ -50,8 +98,11 @@ function render(){
   buildMsg();
 }
 function buildMsg(){bar(cnt());
-  var l=M.filter(function(m,i){return pick[i]}).map(function(m){return "• "+m.n});
-  var t="Hello Rivaaz,\n\nI’d like to order:\n"+(l.length?l.join("\n"):"(choose dishes from the menu above)")+
+  var selected=M.filter(function(m,i){return pick[i]});
+  var l=selected.map(function(m){return "• "+m.n+(m.p===null?" — Price on request":" — €"+m.p.toFixed(2))});
+  var priced=selected.filter(function(m){return m.p!==null});
+  var total=priced.reduce(function(sum,m){return sum+m.p},0);
+  var t="Hello Rivaaz,\n\nI’d like to order:\n"+(l.length?l.join("\n"):"(choose dishes from the menu above)")+(priced.length?"\n\nEstimated total: €"+total.toFixed(2):"")+
     "\n\nQuantities: \nDate needed: \nCollection or delivery: \nAllergies: \nName: ";
   document.getElementById("ob").value=t;
   document.getElementById("wa").href="https://wa.me/353899548998?text="+encodeURIComponent(t);

@@ -256,6 +256,7 @@ body{overflow-x:clip}
 .review{margin:44px 0 0;text-align:center;padding:30px 22px 32px;border:1px solid #C98B3C;border-radius:20px;background:var(--panel);box-shadow:0 22px 38px -28px rgba(90,55,10,.6)}
 .stars{font-size:1.7rem;letter-spacing:.2em;background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 .review h3{font-size:2rem;color:var(--gold);margin-top:4px}
+.social{text-align:center;margin:44px 0 0}
 .review p{margin:6px auto 18px;color:var(--mute);max-width:30em;font-weight:300}
 a.btn.gold{background:linear-gradient(115deg,#B98A2B,#E8C770 50%,#B98A2B);color:#24140A}
 #p-menu .filter{margin:26px 0 8px}

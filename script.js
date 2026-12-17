@@ -6,7 +6,7 @@ var CATS=[
 ["Curries","Classic Indian curries and dals."],
 ["Sweets","Traditional Indian sweets and desserts."],
 ["Itali","Vegetarian pasta and pizza favourites."],
-["Party orders","Sharing platters for your table."],
+["Party orders (per person)","Minimum 15 people. Choose a package for your party guests."],
 ["Namkeen","Crunchy savoury snacks, kept dry and airtight so they stay crisp."]];
 var M=[
 {n:"Veg Samosa (2pcs)",d:"Two crisp samosas filled with spiced potato and peas.",c:0,p:3.99,a:["g"]},
@@ -57,11 +57,11 @@ var M=[
 {n:"Kheer / Kaju Katli / Mohanthal / Rasmalai",d:"Choose from kheer, kaju katli, mohanthal or rasmalai.",c:4,p:5.99,a:["g","t","p"]},
 {n:"Gulab Jamun",d:"Soft gulab jamun in syrup.",c:4,p:5.99,a:["g","t"]},
 {n:"Gulab Jamun Mango Lassi",d:"Mango lassi topped with gulab jamun.",c:4,p:5.99,a:["g","t"]},
-{n:"Bronze Party Order",d:"Starter, main course, naan, roti or puri.",c:6,p:10.99,a:["g"]},
-{n:"Silver Party Order",d:"Starter, main course, naan, roti, one dal and rice.",c:6,p:12.99,a:["g"]},
-{n:"Gold Party Order",d:"Starter, main course, naan, roti, puri, dal and rice.",c:6,p:14.99,a:["g"]},
-{n:"Platinum Party Order",d:"Two starters, two mains, naan and roti or puri.",c:6,p:17.99,a:["g"]},
-{n:"Diamond Party Order",d:"Two starters, two mains, naan, roti or puri, one dal and two sweets.",c:6,p:21.99,a:["g"]},
+{n:"Bronze Party Order",d:"Minimum 15 people.",includes:["1 Starter","1 Main Course","1 Naan / Roti / Rice"],c:6,p:10.99,a:["g"]},
+{n:"Silver Party Order",d:"Minimum 15 people.",includes:["1 Starter","1 Main Course","1 Naan / Roti","1 Dal Item","1 Rice"],c:6,p:12.99,a:["g"]},
+{n:"Gold Party Order",d:"Minimum 15 people.",includes:["1 Starter","1 Main Course","1 Naan / Roti / Puri","1 Dal Item","1 Rice","1 Sweet"],c:6,p:14.99,a:["g"]},
+{n:"Platinum Party Order",d:"Minimum 15 people.",includes:["2 Starters","2 Main Courses","Naan and Roti / Puri","1 Dal Item","1 Rice","1 Sweet"],c:6,p:17.99,a:["g"]},
+{n:"Diamond Party Order",d:"Minimum 15 people.",includes:["2 Starters","2 Main Courses","Naan and Roti / Puri","2 Dal Items","2 Rice","2 Sweets"],c:6,p:21.99,a:["g"]},
 {n:"Indian Farsaan",d:"A mixed selection of traditional savoury snacks.",c:7,p:null,a:[]},
 {n:"Tikha Sev / Bhavnagari Sev",d:"Thick, spicy gram-flour strands with a satisfying crunch.",c:7,p:14.99,a:[],v:["Ask about the spice mix"]},
 {n:"Tikha Gathiya / Papdi Gathiya",d:"Soft-crisp gram-flour strips, peppery and lightly spiced.",c:7,p:14.99,a:[]},
@@ -90,7 +90,8 @@ function render(){
       if(!m.a.length)t+='<span class="tag ok">No declared allergens</span>';
       m.a.forEach(function(a){t+='<span class="tag">Contains '+AL[a].toLowerCase()+'</span>'});
       (m.v||[]).forEach(function(v){t+='<span class="tag fresh">'+v+'</span>'});
-      b+='<div class="item'+(pick[o.i]?' sel':'')+'"><div><h4><span class="veg" role="img" aria-label="Vegetarian"></span>'+esc(m.n)+'</h4><p>'+esc(m.d)+'</p><div class="tags">'+t+'</div></div><div class="item-action"><span class="price">'+(m.p===null?'Price on request':'€'+m.p.toFixed(2))+'</span><button class="add" type="button" data-i="'+o.i+'" aria-label="'+(pick[o.i]?'Remove ':'Add ')+m.n+' to order" aria-pressed="'+(!!pick[o.i])+'">'+(pick[o.i]?"Added":"Add to order")+'</button></div></div>'});
+      var description=m.includes?'<p class="party-minimum">'+esc(m.d)+'</p><ul class="party-includes">'+m.includes.map(function(line){return '<li>'+esc(line)+'</li>'}).join('')+'</ul>':'<p>'+esc(m.d)+'</p>';
+      b+='<div class="item'+(pick[o.i]?' sel':'')+'"><div><h4><span class="veg" role="img" aria-label="Vegetarian"></span>'+esc(m.n)+'</h4>'+description+'<div class="tags">'+t+'</div></div><div class="item-action"><span class="price">'+(m.p===null?'Price on request':'€'+m.p.toFixed(2))+(m.includes?'<small>per person</small>':'')+'</span><button class="add" type="button" data-i="'+o.i+'" aria-label="'+(pick[o.i]?'Remove ':'Add ')+m.n+' to order" aria-pressed="'+(!!pick[o.i])+'">'+(pick[o.i]?"Added":"Add to order")+'</button></div></div>'});
     var op=openC===ci;
     h+='<div class="cat'+(op?' open':'')+'" data-c="'+ci+'"><button class="chead im'+ci+'" type="button" aria-expanded="'+op+'" aria-label="Toggle '+c[0]+' menu section"><span class="cov"><span class="cn">'+c[0]+'</span><span class="cs">'+c[1]+'</span><span class="cm"><span class="cc">'+items.length+(items.length===1?" dish":" dishes")+(sel?" · "+sel+" added":"")+'</span><span class="chev" aria-hidden="true"></span></span></span></button><div class="cbody"><div class="cin">'+b+'</div></div></div>';
   });

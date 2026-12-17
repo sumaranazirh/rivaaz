@@ -5,7 +5,7 @@ var CATS=[
 ["Breads & rice","Fresh breads and rice dishes."],
 ["Curries","Classic Indian curries and dals."],
 ["Sweets","Traditional Indian sweets and desserts."],
-["Itali","Vegetarian pasta and pizza favourites."],
+["Italian","Vegetarian pasta and pizza favourites."],
 ["Party orders (per person)","Minimum 15 people. Choose a package for your party guests."],
 ["Namkeen","Crunchy savoury snacks, kept dry and airtight so they stay crisp."]];
 var M=[

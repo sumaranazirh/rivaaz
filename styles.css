@@ -181,6 +181,12 @@ main .item{grid-template-columns:minmax(0,1fr) 46px;gap:2px 14px;padding:18px 16
 .item h4{font-size:1.55rem}
 .item p{font-size:.95rem;margin:2px 0 10px}
 .party-includes{grid-template-columns:1fr;font-size:.92rem;gap:3px}
+main .item.party-item{grid-template-columns:1fr;gap:12px}
+main .item.party-item .item-action{width:100%;min-width:0;flex-direction:row;align-items:center;justify-content:space-between}
+main .item.party-item .price{font-size:1.1rem;text-align:left}
+main .item.party-item .price small{white-space:nowrap;text-align:left}
+main .item.party-item .add{width:auto;height:auto;min-height:44px;padding:10px 16px;border-radius:99px;font-size:.9rem;line-height:1.2}
+main .item.party-item .add::before{content:none}
 .add{justify-self:end;align-self:start;width:46px;height:46px;padding:0;font-size:0;line-height:0;border-radius:50%;display:flex;align-items:center;justify-content:center}
 .add::before{content:"+";font:500 1.7rem/1 Jost,sans-serif;position:relative;z-index:1}
 .add[aria-pressed="true"]::before{content:"\2713";font-size:1.3rem}

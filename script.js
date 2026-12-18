@@ -15,6 +15,7 @@ var M=[
 {n:"Hara Bhara Kebab (4pcs)",d:"Four spinach and vegetable patties.",c:0,p:5.99,a:["g"]},
 {n:"Veg Bhajiya Platter",d:"A sharing platter of crisp vegetable bhajiyas.",c:0,p:7.50,a:["g"]},
 {n:"Samosa Chaat",d:"Samosa topped with chutneys and savoury chaat spices.",c:0,p:5.99,a:["g"]},
+{n:"Raj Kachori",d:"A crisp, filled kachori topped with yogurt, chutneys and chaat spices.",c:0,p:7.99,a:["g","t"]},
 {n:"Panipuri",d:"Crispy puris filled with potato and chickpeas, served with tangy water.",c:0,p:5.99,a:["g"]},
 {n:"Papdi Chaat",d:"Crisp papdi with potatoes and traditional chaat toppings.",c:0,p:5.99,a:["g"]},
 {n:"Dahi Puri",d:"Puri filled and topped with spiced yogurt and chutneys.",c:0,p:5.99,a:["g"]},
@@ -53,10 +54,13 @@ var M=[
 {n:"Penne Arrabbiata",d:"Pasta in a spicy tomato sauce.",c:5,p:10.50,a:["g"]},
 {n:"Pizza",d:"Vegetarian pizza. Ask us for available toppings.",c:5,p:10.50,a:["g","t"]},
 {n:"Jalebi",d:"Fresh, crisp spiral sweets in sugar syrup.",c:4,p:4.99,a:["g"]},
-{n:"Coconut Barfi / Fruit Custard",d:"Choose coconut barfi or fruit custard.",c:4,p:4.99,a:["g","t"]},
-{n:"Kheer / Kaju Katli / Mohanthal / Rasmalai",d:"Choose from kheer, kaju katli, mohanthal or rasmalai.",c:4,p:5.99,a:["g","t","p"]},
+{n:"Coconut Barfi",d:"Traditional coconut barfi.",c:4,p:4.99,a:["g","t"]},
+{n:"Fruit Custard",d:"Fresh fruit custard.",c:4,p:4.99,a:["g","t"]},
+{n:"Kheer",d:"Traditional rice pudding cooked with milk and cardamom.",c:4,p:5.99,a:["g","t"]},
+{n:"Kaju Katli",d:"Smooth cashew sweet cut into diamond shapes.",c:4,p:5.99,a:["g","t","p"]},
+{n:"Mohanthal",d:"Rich gram-flour sweet with traditional spices.",c:4,p:5.99,a:["g","t","p"]},
+{n:"Rasmalai",d:"Soft paneer sweets soaked in sweetened milk.",c:4,p:5.99,a:["g","t","p"]},
 {n:"Gulab Jamun",d:"Soft gulab jamun in syrup.",c:4,p:5.99,a:["g","t"]},
-{n:"Gulab Jamun Mango Lassi",d:"Mango lassi topped with gulab jamun.",c:4,p:5.99,a:["g","t"]},
 {n:"Bronze Party Order",d:"Minimum 15 people.",includes:["1 Starter","1 Main Course","1 Naan / Roti / Rice"],c:6,p:10.99,a:["g"]},
 {n:"Silver Party Order",d:"Minimum 15 people.",includes:["1 Starter","1 Main Course","1 Naan / Roti","1 Dal Item","1 Rice"],c:6,p:12.99,a:["g"]},
 {n:"Gold Party Order",d:"Minimum 15 people.",includes:["1 Starter","1 Main Course","1 Naan / Roti / Puri","1 Dal Item","1 Rice","1 Sweet"],c:6,p:14.99,a:["g"]},
@@ -91,7 +95,7 @@ function render(){
       m.a.forEach(function(a){t+='<span class="tag">Contains '+AL[a].toLowerCase()+'</span>'});
       (m.v||[]).forEach(function(v){t+='<span class="tag fresh">'+v+'</span>'});
       var description=m.includes?'<p class="party-minimum">'+esc(m.d)+'</p><ul class="party-includes">'+m.includes.map(function(line){return '<li>'+esc(line)+'</li>'}).join('')+'</ul>':'<p>'+esc(m.d)+'</p>';
-      b+='<div class="item'+(pick[o.i]?' sel':'')+'"><div><h4><span class="veg" role="img" aria-label="Vegetarian"></span>'+esc(m.n)+'</h4>'+description+'<div class="tags">'+t+'</div></div><div class="item-action"><span class="price">'+(m.p===null?'Price on request':'€'+m.p.toFixed(2))+(m.includes?'<small>per person</small>':'')+'</span><button class="add" type="button" data-i="'+o.i+'" aria-label="'+(pick[o.i]?'Remove ':'Add ')+m.n+' to order" aria-pressed="'+(!!pick[o.i])+'">'+(pick[o.i]?"Added":"Add to order")+'</button></div></div>'});
+      b+='<div class="item'+(pick[o.i]?' sel':'')+(m.includes?' party-item':'')+'"><div><h4><span class="veg" role="img" aria-label="Vegetarian"></span>'+esc(m.n)+'</h4>'+description+'<div class="tags">'+t+'</div></div><div class="item-action"><span class="price">'+(m.p===null?'Price on request':'€'+m.p.toFixed(2))+(m.includes?'<small>per person</small>':'')+'</span><button class="add" type="button" data-i="'+o.i+'" aria-label="'+(pick[o.i]?'Remove ':'Add ')+m.n+' to order" aria-pressed="'+(!!pick[o.i])+'">'+(pick[o.i]?"Added":"Add to order")+'</button></div></div>'});
     var op=openC===ci;
     h+='<div class="cat'+(op?' open':'')+'" data-c="'+ci+'"><button class="chead im'+ci+'" type="button" aria-expanded="'+op+'" aria-label="Toggle '+c[0]+' menu section"><span class="cov"><span class="cn">'+c[0]+'</span><span class="cs">'+c[1]+'</span><span class="cm"><span class="cc">'+items.length+(items.length===1?" dish":" dishes")+(sel?" · "+sel+" added":"")+'</span><span class="chev" aria-hidden="true"></span></span></span></button><div class="cbody"><div class="cin">'+b+'</div></div></div>';
   });
